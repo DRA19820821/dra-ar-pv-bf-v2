@@ -1,0 +1,408 @@
+/* ===== SEARCH PRODUCTS SECTION - BLACK FRIDAY ===== */
+
+.search-products-section {
+  background: linear-gradient(135deg, var(--bf-dark) 0%, var(--bf-black) 100%);
+  padding: 3rem 0;
+  border-top: 2px solid rgba(255, 215, 0, 0.2);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* FORÇA OS ESTILOS NOS SLIDERS */
+.slick-slide .product-card.search-hidden,
+.slick-slide .music-card.search-hidden,
+.slick-slide .mindmap-card.search-hidden {
+  opacity: 0.3 !important;
+  filter: grayscale(70%) !important;
+  transform: scale(0.95) !important;
+  pointer-events: none !important;
+  transition: all 0.4s ease !important;
+}
+
+.slick-slide .product-card.search-highlighted,
+.slick-slide .music-card.search-highlighted,
+.slick-slide .mindmap-card.search-highlighted {
+  opacity: 1 !important;
+  transform: scale(1.05) !important;
+  filter: none !important;
+  position: relative !important;
+  z-index: 100 !important;
+  transition: all 0.4s ease !important;
+}
+
+.search-products-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, transparent 70%);
+  animation: searchGlow 10s infinite linear;
+}
+
+@keyframes searchGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.search-container {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.search-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.search-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--bf-gold), var(--bf-orange));
+  color: var(--bf-black);
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 10px rgba(255, 215, 0, 0.4);
+}
+
+.search-header h2 {
+  font-size: 2rem;
+  color: var(--bf-gold);
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.search-header p {
+  color: #ddd;
+  font-size: 1.05rem;
+}
+
+.search-box-wrapper {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bf-gold);
+  font-size: 1.3rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#product-search-input {
+  width: 100%;
+  padding: 1.2rem 1.5rem 1.2rem 4rem;
+  border: 3px solid rgba(255, 215, 0, 0.3);
+  border-radius: 3rem;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+#product-search-input::placeholder {
+  color: rgba(255, 215, 0, 0.5);
+  font-weight: 500;
+}
+
+#product-search-input:focus {
+  outline: none;
+  border-color: var(--bf-gold);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.search-clear {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 215, 0, 0.2);
+  color: var(--bf-gold);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.search-clear:hover {
+  background: var(--bf-gold);
+  color: var(--bf-black);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.search-clear.show {
+  display: flex;
+}
+
+.search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.search-suggestion-chip {
+  background: rgba(255, 215, 0, 0.1);
+  color: var(--bf-gold);
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-suggestion-chip:hover {
+  background: var(--bf-gold);
+  color: var(--bf-black);
+  border-color: var(--bf-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.search-suggestion-chip svg {
+  width: 16px;
+  height: 16px;
+}
+
+.search-results-info {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 215, 0, 0.05);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  display: none;
+}
+
+.search-results-info.show {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.search-results-info p {
+  color: var(--bf-gold);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.search-results-info .highlight-count {
+  color: var(--bf-orange);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* Estilos para produtos destacados/filtrados */
+.product-card.search-hidden {
+  opacity: 0.3;
+  pointer-events: none;
+  filter: grayscale(70%);
+  transition: all 0.4s ease;
+}
+
+.product-card.search-highlighted {
+  opacity: 1;
+  transform: scale(1.05);
+  position: relative;
+  z-index: 100;
+  transition: all 0.4s ease;
+}
+
+.product-card.search-highlighted::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(135deg, var(--bf-gold), var(--bf-orange));
+  border-radius: 1.1rem;
+  z-index: -1;
+  animation: highlightPulse 2s infinite;
+}
+
+@keyframes highlightPulse {
+  0%, 100% { 
+    opacity: 0.6;
+    filter: blur(8px);
+  }
+  50% { 
+    opacity: 1;
+    filter: blur(12px);
+  }
+}
+
+.product-card.search-highlighted .bf-discount-badge {
+  animation: badgeBounce 1s infinite;
+}
+
+@keyframes badgeBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-5deg); }
+  75% { transform: scale(1.1) rotate(5deg); }
+}
+
+/* Badge "Encontrado!" */
+.search-match-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 0.75rem;
+  z-index: 101;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.5);
+  animation: matchBadgeEntry 0.5s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@keyframes matchBadgeEntry {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+/* Loading state */
+.search-loading {
+  display: none;
+  text-align: center;
+  padding: 1rem;
+  color: var(--bf-gold);
+}
+
+.search-loading.show {
+  display: block;
+}
+
+.search-loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 215, 0, 0.3);
+  border-top-color: var(--bf-gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 0.5rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .search-products-section {
+    padding: 2.5rem 0;
+  }
+
+  .search-header h2 {
+    font-size: 1.7rem;
+  }
+
+  .search-header p {
+    font-size: 0.95rem;
+  }
+
+  #product-search-input {
+    padding: 1rem 1rem 1rem 3.5rem;
+    font-size: 1rem;
+  }
+
+  .search-icon {
+    left: 1.2rem;
+    font-size: 1.1rem;
+  }
+
+  .search-clear {
+    width: 32px;
+    height: 32px;
+    right: 1rem;
+  }
+
+  .search-suggestions {
+    gap: 0.5rem;
+  }
+
+  .search-suggestion-chip {
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-products-section {
+    padding: 2rem 0;
+  }
+
+  .search-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .search-badge {
+    font-size: 0.75rem;
+    padding: 0.3rem 1rem;
+  }
+
+  #product-search-input {
+    padding: 0.9rem 0.9rem 0.9rem 3rem;
+    font-size: 0.95rem;
+  }
+
+  .search-suggestion-chip {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.9rem;
+  }
+
+  .search-results-info p {
+    font-size: 0.9rem;
+  }
+
+  .search-match-badge {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.8rem;
+  }
+}
+
+/* ===== FIM DO SEARCH PRODUCTS CSS ===== */
